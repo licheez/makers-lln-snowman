@@ -183,7 +183,7 @@ La validation conserve trois réserves.
 
 ## 23 décembre 2026 — Mission 3 — Étape 3.1 — Contrôle de l’écrêtage, V0
 
-**En attente de validation physique explicite par Pierre.**
+**Étape 3.1 validée par Pierre le 23 décembre 2026 au réglage de −2 crans.**
 
 [Sketch](poc/Snowman_05_TestMediums_V0/Snowman_05_TestMediums_V0.ino) · [Archive Arduino](poc/Snowman_05_TestMediums_V0.zip)
 
@@ -218,4 +218,10 @@ Chaque fichier contient 125 fenêtres avec un en-tête ajouté. Le tableau donne
 - La première reprise à −2 crans ressemble au silence sur A0 et A2 (amplitudes crête-à-crête médianes de 86 et 35 points, contre 84 et 33 au silence). On conserve cette capture sans la retenir comme essai du sinus.
 - A0 reste entre 81 et 927 sur l’ensemble des captures. Les deux crêtes s’écartent davantage de la moyenne quand on passe de −2 à −1 cran. Aucune saturation du convertisseur observée sur A0. Les extrêmes et moyennes ne permettent pas d’exclure une saturation analogique du microphone ou du préamplificateur avant les limites du convertisseur, ni un pic entre deux lectures.
 
-**Proposition pour validation par Pierre.** Retenir le réglage de −2 crans pour ce banc à 1 500 Hz et surveiller la marge sur A2. Seule l’étape 3.1 a été réalisée.
+### Validation officielle de l’étape 3.1
+
+Le 23 décembre 2026, Pierre a confirmé sa décision après les essais physiques avec V0.
+
+> Je valide officiellement l’étape 3.1 avec le volume réduit de deux crans et les réserves documentées.
+
+Le réglage retenu pour la suite est de deux crans sous le volume initial de la mission 2, à distance et gain constants. Les deux prises exploitables à 1 500 Hz à ce niveau laissent au moins 60 points de marge haute sur A2. Les réserves ci-dessus restent applicables, notamment la variabilité des amplitudes et les limites de détection de la saturation analogique. La validation porte sur l’étape 3.1 uniquement.
