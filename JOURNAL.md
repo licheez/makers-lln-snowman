@@ -38,3 +38,11 @@
 ### Bilan provisoire
 
 Les deux captures à 500 Hz montrent des amplitudes voisines sur A0 et A1. À 100 et 1 500 Hz, le signal brut se distingue trop peu du bruit de fond pour établir une courbe d’atténuation. Cette campagne ne démontre pas l’atténuation progressive attendue et ne permet pas de conclure à une panne du filtre. Seule la référence de silence a été acceptée par Pierre.
+
+### Campagne 2 — Condensateur relié à GND
+
+Pierre a constaté que le condensateur de la première campagne n’était pas relié à la masse. Cela peut expliquer les amplitudes voisines sur A0 et A1. Les captures précédentes sont conservées pour documenter ce montage et ne servent pas à évaluer le filtre corrigé.
+
+Pierre a confirmé avoir relié le condensateur à la masse commune. Seul ce branchement change. Même programme V0, même fenêtre de 40 ms et même protocole. La campagne reprend avec une nouvelle référence de silence.
+
+**Filtre en attente de validation physique par Pierre.**
