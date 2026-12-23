@@ -143,6 +143,7 @@ Silence mesuré avec le générateur coupé et les ventilateurs du chauffage arr
 | [800 Hz](poc/Snowman_06_TestAigus_V0-800Hz.tsv) | 327 [307–432] | 186 [178–238] | 0,571 |
 | [1 000 Hz](poc/Snowman_06_TestAigus_V0-1000Hz.tsv) | 481 [454–586] | 325 [311–400] | 0,674 |
 | [1 500 Hz](poc/Snowman_06_TestAigus_V0-1500Hz.tsv) | 860 [698–982] | 679 [594–718] | 0,786 |
+| [1 500 Hz · −2 crans](poc/Snowman_06_TestAigus_V0-1500Hz-volume-2.tsv) | 574 [500–622] | 465 [447–491] | 0,816 |
 
 Au silence, l’amplitude sur A2 reste inférieure à celle sur A0 dans les 125 fenêtres. Le rapport de 0,506 décrit le bruit de fond. Il ne permet pas de déduire la transmission à une fréquence donnée.
 
@@ -161,3 +162,7 @@ Le rapport médian A2/A0 de 35,1 % inclut le bruit. La médiane de A2 (35 points
 À 1 500 Hz, le rapport médian A2/A0 atteint 78,6 % (−2,09 dB), contre 88,3 % pour le modèle RC idéal. Les médianes observées augmentent à chaque étape de 340 à 1 500 Hz. Cette évolution est cohérente avec un filtre passe-haut. La mesure à 100 Hz reste limitée par le bruit de fond.
 
 **Écrêtage possible sur A2.** Pour un sinus centré à 3,3 V et une référence ADC de 5 V, la marge positive de 1,7 V limite l’amplitude symétrique à 3,4 V crête-à-crête, soit environ 696 points. Sur A2, 33 fenêtres sur 125 dépassent 696 points. Ces tensions sont nominales et V0 transmet uniquement les différences entre les extrêmes. On ne peut donc pas confirmer un écrêtage. Pour vérifier l’influence du niveau sonore, on propose de reprendre 1 500 Hz en réduisant uniquement le volume du smartphone. La fréquence de coupure réelle reste indéterminée.
+
+**Contrôle à 1 500 Hz, volume réduit de deux crans.** Pierre a diminué uniquement le volume de l’iPhone. V0 reste inchangée. Sur 125 nouvelles fenêtres, le maximum de A2 passe de 718 à 491 points. Aucune fenêtre ne dépasse 696 points, contre 33 au volume initial. Le rapport médian A2/A0 passe de 78,6 % à 81,6 %, soit une hausse de 3,0 points.
+
+Cette reprise laisse davantage de marge sur A2. La variation du rapport ne prouve pas que le signal initial était écrêté. V0 ne fournit pas les valeurs absolues des crêtes. On conserve la première capture pour la comparaison à volume constant et la reprise comme contrôle séparé. La fréquence de coupure réelle reste indéterminée.
