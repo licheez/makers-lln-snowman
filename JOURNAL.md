@@ -326,3 +326,21 @@ Les colonnes A0, résidu et PWM donnent la médiane et les extrêmes. Le rapport
 | [340 Hz](poc/Snowman_05_TestMediums_V2-select-340Hz.tsv) | 273 [156–333] | 140 [48–212] | 51,0 % | 34 [0–52] | 97 | 14 |
 | [500 Hz](poc/Snowman_05_TestMediums_V2-select-500Hz.tsv) | 381 [345–418] | 210 [137–257] | 55,3 % | 52 [34–64] | 125 | 0 |
 | [800 Hz](poc/Snowman_05_TestMediums_V2-select-800Hz.tsv) | 475 [431–498] | 257 [162–310] | 53,9 % | 64 [40–77] | 125 | 0 |
+| [1 000 Hz](poc/Snowman_05_TestMediums_V2-select-1000Hz.tsv) | 497 [376–565] | 269 [50–389] | 53,5 % | 67 [0–96] | 124 | 2 |
+| [1 500 Hz · prise instable](poc/Snowman_05_TestMediums_V2-select-1500Hz.tsv) | 286 [58–864] | 108 [0–519] | 40,1 % | 26 [0–129] | 64 | 7 |
+| [1 500 Hz · reprise](poc/Snowman_05_TestMediums_V2-select-1500Hz-repeat.tsv) | 509 [356–580] | 217 [0–320] | 43,7 % | 54 [0–79] | 113 | 24 |
+
+#### Observations physiques
+
+- Au silence et à 100 Hz, aucune commande positive. À 100 Hz, toute la plage de A0 (78 à 101) reste dans celle du silence (66 à 102). Le banc ne permet pas de confirmer la sélectivité dans les basses à partir de cette prise.
+- À 340 Hz, Pierre a vu un scintillement. La médiane de A0 baisse de 284 à 174 points entre les deuxième et troisième blocs de 25 fenêtres. Dans ce troisième bloc, la commande est nulle sur 13 fenêtres. L’origine de la variation du niveau reçu reste inconnue.
+- À 500 et 800 Hz, la commande reste positive pendant toute la capture. Pierre a observé une LED plus lumineuse et stable à 800 Hz par rapport à 500 Hz. À 1 000 Hz, il a perçu une luminosité similaire à 800 Hz et stable malgré une unique fenêtre à zéro.
+- À 1 500 Hz, la première prise est conservée à part. Les 50 premières fenêtres ont un niveau brut comparable au silence, puis A0 monte jusqu’à 864. Pour la comparaison, on retient la reprise avec sinus continu confirmé par Pierre. Les médianes de A0 par bloc de 25 fenêtres restent entre 496 et 515 points. Pierre a observé une LED moins lumineuse qu’à 1 000 Hz, avec scintillement.
+
+#### Sélectivité et rôle du seuil
+
+La commande médiane culmine à 1 000 Hz (67/255), près du niveau atteint à 800 Hz (64/255). Entre 1 000 et 1 500 Hz, A0 passe de 497 à 509 points tandis que le rapport médian chute de 53,5 % à 43,7 % et le PWM médian de 67 à 54. Cette baisse en haut de bande est perceptible. Elle reste partielle, car à 1 500 Hz la commande médiane reste proche de celle à 500 Hz (52/255). De 340 à 1 000 Hz, le rapport médian reste entre 51,0 et 55,3 %. Une partie de la hausse de luminosité suit donc le niveau du microphone.
+
+À 340 Hz, les 28 fenêtres de commande nulle ont toutes un résidu compris entre 48 et 88. La règle de V1 aurait donné une commande positive sur chacune. À 1 500 Hz, 9 des 12 fenêtres de commande nulle ont déjà un résidu de zéro avant le seuil. Seules 3 sont coupées par le seuil de 88. Abaisser ce seuil seul ne supprimerait donc pas toutes les extinctions.
+
+La correction du scintillement au silence reste validée. La sélectivité de l’étape 3.2 reste à discuter avec Pierre. V2 est inchangée et aucune V3 n’a été créée.
