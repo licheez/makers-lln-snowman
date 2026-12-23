@@ -67,3 +67,21 @@ Pierre a signalé une notification de l’iPhone pendant la première prise à 1
 - À 500 Hz, la première prise reste proche du silence. On retient la reprise avec sinus audible et stable. Le minimum de A0 (204) dépasse alors le maximum au silence (114). Le rapport médian de 0,701 correspond à une baisse de 29,9 % de l’amplitude crête-à-crête par rapport à A0.
 - À 1 500 Hz, le minimum de A0 est de 344. Le rapport médian de 0,343 correspond à une baisse de 65,7 %. Les amplitudes médianes sur A1 sont voisines à 500 et 1 500 Hz (154 et 157), alors que celles sur A0 passent de 219 à 456.
 - Les rapports observés à 1 500 Hz (0,295 à 0,407) sont tous inférieurs à ceux de la reprise à 500 Hz (0,642 à 0,784). Cette atténuation plus forte à 1 500 Hz est cohérente avec un filtre passe-bas. Le point à 100 Hz reste incertain. V0 reste inchangée et seule la référence de silence a été acceptée.
+
+#### Comparaison avec le filtre RC idéal
+
+Pierre confirme le câblage et les valeurs indiquées sur les composants. La résistance de 4,7 kΩ relie A0 à A1 et le condensateur de 100 nF relie A1 à GND.
+
+La constante de temps vaut RC = 470 µs. La fréquence de coupure nominale vaut fc = 1/(2πRC) ≈ 338,6 Hz. À cette fréquence, le filtre idéal transmet 70,7 % de l’amplitude d’un sinus (−3 dB environ).
+
+Pour un sinus pur en régime établi, le rapport d’amplitude théorique vaut 1/√(1 + (f/fc)²). On le compare aux médianes des rapports crête-à-crête A1/A0 des reprises à 100 et 500 Hz et de la capture à 1 500 Hz.
+
+| Fréquence | Amplitude transmise en théorie | Rapport observé | Écart en points de pourcentage |
+|---|---:|---:|---:|
+| 100 Hz | 95,9 % | 84,9 % | −11,0 |
+| 500 Hz | 56,1 % | 70,1 % | +14,0 |
+| 1 500 Hz | 22,0 % | 34,3 % | +12,3 |
+
+À 500 et 1 500 Hz, le rapport observé dépasse la prévision idéale. V0 mesure les extrêmes du signal complet, bruit compris. À 100 Hz, A0 reste trop proche du silence pour isoler la contribution du sinus. Ces mesures montrent une atténuation croissante entre 500 et 1 500 Hz, mais ne permettent pas de déterminer la coupure réelle ni d’attribuer les écarts à un composant.
+
+Prochain essai proposé avec V0 inchangée et le même banc, en faisant varier uniquement la fréquence à 340 Hz. Vérifier que A0 se distingue nettement du silence avant d’interpréter le rapport attendu de 70,6 %. La validation physique du filtre reste en attente de l’accord de Pierre.
