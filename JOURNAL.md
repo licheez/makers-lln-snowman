@@ -139,6 +139,7 @@ Silence mesuré avec le générateur coupé et les ventilateurs du chauffage arr
 | [Silence](poc/Snowman_06_TestAigus_V0-silence.tsv) | 79 [66–106] | 40 [25–51] | 0,506 |
 | [100 Hz](poc/Snowman_06_TestAigus_V0-100Hz.tsv) | 101 [88–136] | 35 [23–99] | 0,351 |
 | [340 Hz](poc/Snowman_06_TestAigus_V0-340Hz.tsv) | 202 [189–249] | 71 [62–111] | 0,347 |
+| [500 Hz](poc/Snowman_06_TestAigus_V0-500Hz.tsv) | 260 [243–327] | 116 [107–148] | 0,451 |
 
 Au silence, l’amplitude sur A2 reste inférieure à celle sur A0 dans les 125 fenêtres. Le rapport de 0,506 décrit le bruit de fond. Il ne permet pas de déduire la transmission à une fréquence donnée.
 
@@ -147,3 +148,5 @@ Au silence, l’amplitude sur A2 reste inférieure à celle sur A0 dans les 125 
 Le rapport médian A2/A0 de 35,1 % inclut le bruit. La médiane de A2 (35 points) reste dans la plage du silence. Cette capture ne permet donc pas de vérifier la transmission théorique de 12,5 % à 100 Hz.
 
 À 340 Hz, les 125 fenêtres capturées sur COM3 après stabilisation du sinus dépassent les maxima du silence sur les deux voies. Les minima sont de 189 points sur A0 et 62 sur A2, contre des maxima au silence de 106 et 51 points. Le rapport médian A2/A0 de 34,7 % est inférieur de 4,6 points de pourcentage aux 39,3 % théoriques. La proximité avec le rapport à 100 Hz ne permet pas de conclure à une transmission identique, car le bruit de fond limite la mesure à 100 Hz.
+
+À 500 Hz, les 125 fenêtres dépassent les maxima du silence sur les deux voies. Le rapport médian A2/A0 passe de 34,7 % à 340 Hz à 45,1 % à 500 Hz. Cette hausse de 10,4 points est cohérente avec un filtre passe-haut. La transmission observée reste inférieure de 8,1 points aux 53,2 % prévus par le modèle RC idéal.
