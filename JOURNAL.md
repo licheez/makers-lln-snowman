@@ -59,3 +59,11 @@ Pierre a signalé une notification de l’iPhone pendant la première prise à 1
 | [500 Hz · prise 1](poc/Snowman_05_TestBasses_V0-c2-500Hz.tsv) | 95 [73–116] | 76 [63–92] | 0,794 |
 | [100 Hz · reprise](poc/Snowman_05_TestBasses_V0-c2-100Hz-2.tsv) | 95 [82–136] | 81 [72–108] | 0,849 |
 | [500 Hz · reprise](poc/Snowman_05_TestBasses_V0-c2-500Hz-2.tsv) | 219 [204–291] | 154 [146–196] | 0,701 |
+| [1 500 Hz](poc/Snowman_05_TestBasses_V0-c2-1500Hz.tsv) | 456 [344–516] | 157 [129–187] | 0,343 |
+
+#### Bilan de la deuxième campagne
+
+- À 100 Hz, on retient la reprise après la notification. Les médianes de A0 au silence et à 100 Hz sont proches (91 et 95). Le rapport de 0,849 ne permet pas de quantifier précisément la transmission du sinus.
+- À 500 Hz, la première prise reste proche du silence. On retient la reprise avec sinus audible et stable. Le minimum de A0 (204) dépasse alors le maximum au silence (114). Le rapport médian de 0,701 correspond à une baisse de 29,9 % de l’amplitude crête-à-crête par rapport à A0.
+- À 1 500 Hz, le minimum de A0 est de 344. Le rapport médian de 0,343 correspond à une baisse de 65,7 %. Les amplitudes médianes sur A1 sont voisines à 500 et 1 500 Hz (154 et 157), alors que celles sur A0 passent de 219 à 456.
+- Les rapports observés à 1 500 Hz (0,295 à 0,407) sont tous inférieurs à ceux de la reprise à 500 Hz (0,642 à 0,784). Cette atténuation plus forte à 1 500 Hz est cohérente avec un filtre passe-bas. Le point à 100 Hz reste incertain. V0 reste inchangée et seule la référence de silence a été acceptée.
