@@ -85,3 +85,15 @@ Pour un sinus pur en régime établi, le rapport d’amplitude théorique vaut 1
 À 500 et 1 500 Hz, le rapport observé dépasse la prévision idéale. V0 mesure les extrêmes du signal complet, bruit compris. À 100 Hz, A0 reste trop proche du silence pour isoler la contribution du sinus. Ces mesures montrent une atténuation croissante entre 500 et 1 500 Hz, mais ne permettent pas de déterminer la coupure réelle ni d’attribuer les écarts à un composant.
 
 Prochain essai proposé avec V0 inchangée et le même banc, en faisant varier uniquement la fréquence à 340 Hz. Vérifier que A0 se distingue nettement du silence avant d’interpréter le rapport attendu de 70,6 %. La validation physique du filtre reste en attente de l’accord de Pierre.
+
+#### Mesure à 340 Hz près de la coupure nominale
+
+V0 inchangée, 125 fenêtres de 40 ms sur COM3 après confirmation de la stabilité du sinus par Pierre.
+
+| Capture | A0 médiane [min–max] | A1 médiane [min–max] | A1/A0 médian |
+|---|---:|---:|---:|
+| [340 Hz](poc/Snowman_05_TestBasses_V0-c2-340Hz.tsv) | 166 [152–214] | 136 [123–166] | 0,818 |
+
+Le minimum sur A0 (152) dépasse le maximum de la référence de silence (114). Le rapport médian vaut 81,8 % (−1,74 dB), contre 70,6 % en théorie. L’écart de +11,3 points est calculé avant arrondi. Même le rapport minimal (74,7 %) dépasse la prévision idéale.
+
+La transmission observée décroît de 81,8 % à 340 Hz à 70,1 % à 500 Hz puis 34,3 % à 1 500 Hz. La mesure à 500 Hz est la plus proche du seuil de −3 dB. V0 inclut le bruit dans les amplitudes crête-à-crête. Ces résultats ne suffisent donc pas à établir la fréquence de coupure réelle. La validation du filtre reste en attente de l’accord de Pierre.
