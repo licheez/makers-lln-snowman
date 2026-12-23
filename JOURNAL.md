@@ -251,3 +251,5 @@ Nano ATmega328P sur COM3, 125 fenêtres par prise. Volume de l’iPhone à −2 
 | [Silence](poc/Snowman_05_TestMediums_V1-silence.tsv) | 73 [58–140] | 13 [0–70] | 17,4 % | 3 | 54 |
 | [100 Hz](poc/Snowman_05_TestMediums_V1-100Hz.tsv) | 77 [68–126] | 0 [0–59] | 0,0 % | 0 | 73 |
 | [340 Hz](poc/Snowman_05_TestMediums_V1-340Hz.tsv) | 303 [174–355] | 165 [0–237] | 55,4 % | 41 | 1 |
+| [500 Hz](poc/Snowman_05_TestMediums_V1-500Hz.tsv) | 384 [339–441] | 213 [130–269] | 55,4 % | 53 | 0 |
+| [800 Hz](poc/Snowman_05_TestMediums_V1-800Hz.tsv) | 455 [399–497] | 246 [112–293] | 54,6 % | 61 | 0 |
