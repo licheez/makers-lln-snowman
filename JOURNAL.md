@@ -120,7 +120,7 @@ La validation porte sur l’atténuation progressive du signal par rapport à A0
 
 ## 23 décembre 2026 — Mission 2 — Filtre passe-haut, V0
 
-**Référence de silence acceptée par Pierre. Filtre non validé.**
+**Mission 2 validée par Pierre le 23 décembre 2026.** Pierre a également accepté la référence de silence.
 
 [Sketch](poc/Snowman_06_TestAigus_V0/Snowman_06_TestAigus_V0.ino) · [Archive Arduino](poc/Snowman_06_TestAigus_V0.zip)
 
@@ -166,3 +166,17 @@ Le rapport médian A2/A0 de 35,1 % inclut le bruit. La médiane de A2 (35 points
 **Contrôle à 1 500 Hz, volume réduit de deux crans.** Pierre a diminué uniquement le volume de l’iPhone. V0 reste inchangée. Sur 125 nouvelles fenêtres, le maximum de A2 passe de 718 à 491 points. Aucune fenêtre ne dépasse 696 points, contre 33 au volume initial. Le rapport médian A2/A0 passe de 78,6 % à 81,6 %, soit une hausse de 3,0 points.
 
 Cette reprise laisse davantage de marge sur A2. La variation du rapport ne prouve pas que le signal initial était écrêté. V0 ne fournit pas les valeurs absolues des crêtes. On conserve la première capture pour la comparaison à volume constant et la reprise comme contrôle séparé. La fréquence de coupure réelle reste indéterminée.
+
+### Validation officielle de la mission 2
+
+Le 23 décembre 2026, Pierre a confirmé sa décision après les essais physiques avec V0.
+
+> Je valide officiellement le fonctionnement du filtre passe-haut pour la mission 2.
+
+À volume constant, la transmission médiane A2/A0 augmente à chaque fréquence testée entre 340 Hz (34,7 %) et 1 500 Hz (78,6 %).
+
+La validation conserve trois réserves.
+
+1. **Fréquence de coupure.** La valeur de 795,8 Hz est théorique. La fréquence de coupure réelle reste à déterminer.
+2. **Mesure à 100 Hz.** Le signal sur A2 reste trop proche du bruit de fond pour quantifier de façon fiable la transmission du sinus.
+3. **Saturation possible à fort volume.** À 1 500 Hz, 33 fenêtres sur 125 dépassent le seuil indicatif de 696 points sur A2 au volume initial, contre aucune après une baisse de deux crans. Les amplitudes crête-à-crête seules ne permettent pas de confirmer un écrêtage.
