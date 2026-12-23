@@ -253,3 +253,14 @@ Nano ATmega328P sur COM3, 125 fenêtres par prise. Volume de l’iPhone à −2 
 | [340 Hz](poc/Snowman_05_TestMediums_V1-340Hz.tsv) | 303 [174–355] | 165 [0–237] | 55,4 % | 41 | 1 |
 | [500 Hz](poc/Snowman_05_TestMediums_V1-500Hz.tsv) | 384 [339–441] | 213 [130–269] | 55,4 % | 53 | 0 |
 | [800 Hz](poc/Snowman_05_TestMediums_V1-800Hz.tsv) | 455 [399–497] | 246 [112–293] | 54,6 % | 61 | 0 |
+| [1 000 Hz](poc/Snowman_05_TestMediums_V1-1000Hz.tsv) | 528 [420–594] | 288 [124–396] | 54,4 % | 71 | 0 |
+| [1 500 Hz](poc/Snowman_05_TestMediums_V1-1500Hz.tsv) | 562 [403–642] | 237 [0–348] | 42,2 % | 59 | 2 |
+
+### Bilan de la campagne V1
+
+- À volume constant, la commande médiane de D6 atteint son maximum parmi les essais à 1 000 Hz (71/255). À 1 500 Hz, elle redescend à 59/255 alors que la médiane de A0 augmente de 528 à 562 points. Le rapport médian estimée/brute diminue de 54,4 % à 42,2 %. La réponse reste importante à 1 500 Hz, avec une commande supérieure à celle de 500 Hz (53/255).
+- De 340 à 1 000 Hz, le rapport médian se situe entre 54,4 % et 55,4 %. La progression du PWM dans cet intervalle suit surtout le niveau reçu par le microphone. On observe un plateau relatif, sans pic sélectif net.
+- Le scintillement au silence et la faiblesse du signal à 100 Hz limitent la conclusion sur les basses. La commande médiane tombe à zéro à 100 Hz, mais 52 fenêtres sur 125 donnent une commande non nulle. Il faudrait une prise à basse fréquence où A0 se distingue du silence pour vérifier la réjection.
+- Les fenêtres individuelles varient fortement à 1 000 et 1 500 Hz. Avec trois lectures successives, la cadence par voie diminue par rapport aux missions précédentes. Les crêtes échantillonnées peuvent dépendre de la phase. La cadence effective et cette contribution à la dispersion restent à vérifier.
+
+Les sept captures sont conservées sans correction. Seule l’étape 3.1 est validée. La décision sur V1 reste ouverte.
