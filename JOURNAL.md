@@ -22,9 +22,11 @@
 | [Silence 1](poc/Snowman_05_TestBasses_V0-silence.tsv) | 90 [65–680] | 93 [62–723] | 1,000 |
 | [Silence 2](poc/Snowman_05_TestBasses_V0-silence-2.tsv) | 89 [70–125] | 91 [72–121] | 0,991 |
 | [100 Hz](poc/Snowman_05_TestBasses_V0-100Hz.tsv) | 96 [82–161] | 96 [81–123] | 1,000 |
+| [500 Hz](poc/Snowman_05_TestBasses_V0-500Hz.tsv) | 359 [336–411] | 358 [338–421] | 0,997 |
 
 ### Observations
 
 - Silence 1. Deux séries de pointes simultanées sur les deux voies, notamment en fin de capture. Leur origine est indéterminée.
 - Silence 2. Les médianes sont proches de la première capture. Les grandes pointes ne se reproduisent pas. A0 reste entre 70 et 125 et A1 entre 72 et 121. Pierre a explicitement accepté cette seconde capture comme référence de silence.
 - 100 Hz. A0 passe de 89 à 96 points en médiane. Une seule fenêtre sur 125 dépasse le maximum de 125 points du silence de référence sur A0. Le signal se distingue peu du bruit de fond. Le rapport de 1,000 ne permet pas de quantifier de façon fiable la transmission à 100 Hz.
+- 500 Hz. Le minimum de 336 points sur A0 dépasse le maximum du silence de référence. Le rapport médian de 0,997 indique des amplitudes presque identiques. Les 10ᵉ et 90ᵉ centiles du rapport sont 0,967 et 1,035. Aucune atténuation nette ne ressort de cette capture.
