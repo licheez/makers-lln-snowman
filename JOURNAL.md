@@ -303,4 +303,12 @@ Les deux règles ont été appliquées hors carte aux mêmes paires de valeurs p
 
 [125 fenêtres à −2 crans](poc/Snowman_05_TestMediums_V2-500Hz.tsv). A0 atteint une médiane de 382 points. Le résidu varie de 108 à 259 points, avec une médiane de 208. Les 125 fenêtres dépassent 88. La commande de D6 est donc identique à celle que V1 aurait produite sur ces valeurs (PWM médian de 51/255). Pierre a observé la LED allumée sans scintillement visible.
 
-Le scintillement au silence n’a pas été reproduit avec V2 dans ces conditions. Les essais ne couvrent pas les sons faibles proches du seuil ni un environnement plus bruyant. La validation officielle de l’étape 3.2 reste en attente.
+### Validation officielle de la correction du scintillement au silence
+
+Le 23 décembre 2026, Pierre a confirmé sa décision après les essais physiques avec V2.
+
+> Je valide officiellement la correction du scintillement au silence apportée par V2.
+
+Avec le seuil de 88 points ADC, la LED verte est restée éteinte pendant les 30 secondes de silence. À 500 Hz et à −2 crans, elle est restée allumée sans scintillement visible.
+
+La validation porte uniquement sur la correction du scintillement au silence dans les conditions testées. La réponse aux sons faibles proches du seuil et le comportement en environnement plus bruyant restent à vérifier. La validation globale de l’étape 3.2 reste en attente.
