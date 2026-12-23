@@ -23,6 +23,8 @@
 | [Silence 2](poc/Snowman_05_TestBasses_V0-silence-2.tsv) | 89 [70–125] | 91 [72–121] | 0,991 |
 | [100 Hz](poc/Snowman_05_TestBasses_V0-100Hz.tsv) | 96 [82–161] | 96 [81–123] | 1,000 |
 | [500 Hz](poc/Snowman_05_TestBasses_V0-500Hz.tsv) | 359 [336–411] | 358 [338–421] | 0,997 |
+| [1 500 Hz](poc/Snowman_05_TestBasses_V0-1500Hz.tsv) | 80 [69–101] | 79 [66–100] | 1,000 |
+| [500 Hz · reprise](poc/Snowman_05_TestBasses_V0-500Hz-2.tsv) | 277 [257–375] | 276 [253–358] | 0,992 |
 
 ### Observations
 
@@ -30,3 +32,9 @@
 - Silence 2. Les médianes sont proches de la première capture. Les grandes pointes ne se reproduisent pas. A0 reste entre 70 et 125 et A1 entre 72 et 121. Pierre a explicitement accepté cette seconde capture comme référence de silence.
 - 100 Hz. A0 passe de 89 à 96 points en médiane. Une seule fenêtre sur 125 dépasse le maximum de 125 points du silence de référence sur A0. Le signal se distingue peu du bruit de fond. Le rapport de 1,000 ne permet pas de quantifier de façon fiable la transmission à 100 Hz.
 - 500 Hz. Le minimum de 336 points sur A0 dépasse le maximum du silence de référence. Le rapport médian de 0,997 indique des amplitudes presque identiques. Les 10ᵉ et 90ᵉ centiles du rapport sont 0,967 et 1,035. Aucune atténuation nette ne ressort de cette capture.
+- 1 500 Hz. Même le maximum de 101 points sur A0 reste dans la plage du silence de référence. La mesure ne permet pas de distinguer le sinus du bruit de fond sur l’entrée du filtre. On ne peut donc pas attribuer le faible niveau de A1 au filtre.
+- 500 Hz, reprise. Pierre a signalé qu’une entrée dans la boutique avait pu perturber le premier essai à 500 Hz. On conserve les deux captures. Les médianes de A0 et A1 diminuent chacune d’environ 23 % sans que l’on puisse en attribuer la cause. Le rapport médian passe de 0,997 à 0,992. Les 10ᵉ et 90ᵉ centiles de la reprise sont 0,951 et 1,040.
+
+### Bilan provisoire
+
+Les deux captures à 500 Hz montrent des amplitudes voisines sur A0 et A1. À 100 et 1 500 Hz, le signal brut se distingue trop peu du bruit de fond pour établir une courbe d’atténuation. Cette campagne ne démontre pas l’atténuation progressive attendue et ne permet pas de conclure à une panne du filtre. Seule la référence de silence a été acceptée par Pierre.
