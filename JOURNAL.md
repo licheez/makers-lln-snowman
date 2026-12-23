@@ -242,9 +242,12 @@ Seule la LED verte sur D6 est pilotée. Sa commande PWM vaut la partie entière 
 
 ### Mesures
 
+Pierre a observé un scintillement de la LED verte au silence. La commande PWM calculée est nulle sur 54 fenêtres et non nulle sur 71, avec une médiane de 3 sur 255. À 100 Hz, toute la plage de A0 reste dans celle du silence. Le résidu médian nul ne suffit donc pas à établir une bonne réjection à 100 Hz.
+
 Nano ATmega328P sur COM3, 125 fenêtres par prise. Volume de l’iPhone à −2 crans pour les sinus, distance et gain constants. Les fichiers contiennent les deux valeurs série avec un en-tête ajouté.
 
 | Capture | A0 médiane [min–max] | Médiums médiane [min–max] | Rapport médian | PWM médian /255 | PWM nul /125 |
 |---|---:|---:|---:|---:|---:|
 | [Silence](poc/Snowman_05_TestMediums_V1-silence.tsv) | 73 [58–140] | 13 [0–70] | 17,4 % | 3 | 54 |
 | [100 Hz](poc/Snowman_05_TestMediums_V1-100Hz.tsv) | 77 [68–126] | 0 [0–59] | 0,0 % | 0 | 73 |
+| [340 Hz](poc/Snowman_05_TestMediums_V1-340Hz.tsv) | 303 [174–355] | 165 [0–237] | 55,4 % | 41 | 1 |
