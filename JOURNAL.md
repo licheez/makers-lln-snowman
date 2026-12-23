@@ -281,3 +281,26 @@ Le PWM médian calculé est de 4/255 et le maximum de 21/255. La commande passe 
 Le maximum de 70 points de la première prise de silence (125 fenêtres) est dépassé 22 fois ici. Sur les 750 nouvelles fenêtres, 36 dépassent 64 points et 7 dépassent 77 points. Ces repères décrivent les données recueillies et ne constituent pas une limite garantie.
 
 Dans les captures précédentes à 500, 800 et 1 000 Hz, les 125 fenêtres de chaque fréquence dépassent 88 points. À 340 Hz, 120 sur 125 dépassent ce niveau. Ces essais ne renseignent pas sur les sons utiles de faible amplitude. La correction de V2 reste à discuter.
+
+## 23 décembre 2026 — Mission 3 — Étape 3.2 — Seuil de la LED verte, V2
+
+[Sketch](poc/Snowman_05_TestMediums_V2/Snowman_05_TestMediums_V2.ino) · [Archive Arduino](poc/Snowman_05_TestMediums_V2.zip)
+
+Pierre a retenu le maximum de 88 points relevé pendant les 30 secondes de silence de V1. La seule modification porte sur D6. Jusqu’à 88 points inclus, le PWM vaut zéro. À partir de 89 points, on conserve la conversion de V1, qui donne 22/255 à 89. Aucun lissage ni hystérésis. L’acquisition, le calcul et les deux colonnes série restent identiques. V2 a été compilée et téléversée avec vérification sur le Nano ATmega328P.
+
+### Contrôle au silence
+
+[750 fenêtres de 40 ms sur COM3](poc/Snowman_05_TestMediums_V2-silence-30s.tsv), générateur et ventilateurs arrêtés. Le résidu médian est de 22 points, le 95ᵉ percentile de 46 et le maximum de 67.
+
+| Capture | Fenêtres avec PWM positif selon V1 | Fenêtres avec PWM positif selon V2 |
+|---|---:|---:|
+| Silence V1 | 450/750 | 0/750 |
+| Silence V2 | 575/750 | 0/750 |
+
+Les deux règles ont été appliquées hors carte aux mêmes paires de valeurs pour chaque ligne. Les deux colonnes série ne mesurent pas la luminosité. Pierre confirme que la LED verte est restée éteinte pendant la capture V2.
+
+### Contrôle à 500 Hz
+
+[125 fenêtres à −2 crans](poc/Snowman_05_TestMediums_V2-500Hz.tsv). A0 atteint une médiane de 382 points. Le résidu varie de 108 à 259 points, avec une médiane de 208. Les 125 fenêtres dépassent 88. La commande de D6 est donc identique à celle que V1 aurait produite sur ces valeurs (PWM médian de 51/255). Pierre a observé la LED allumée sans scintillement visible.
+
+Le scintillement au silence n’a pas été reproduit avec V2 dans ces conditions. Les essais ne couvrent pas les sons faibles proches du seuil ni un environnement plus bruyant. La validation officielle de l’étape 3.2 reste en attente.
