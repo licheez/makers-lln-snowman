@@ -264,3 +264,20 @@ Nano ATmega328P sur COM3, 125 fenêtres par prise. Volume de l’iPhone à −2 
 - Les fenêtres individuelles varient fortement à 1 000 et 1 500 Hz. Avec trois lectures successives, la cadence par voie diminue par rapport aux missions précédentes. Les crêtes échantillonnées peuvent dépendre de la phase. La cadence effective et cette contribution à la dispersion restent à vérifier.
 
 Les sept captures sont conservées sans correction. Seule l’étape 3.1 est validée. La décision sur V1 reste ouverte.
+
+### Bruit résiduel au silence avec V1
+
+[Capture continue sur COM3, 750 fenêtres de 40 ms](poc/Snowman_05_TestMediums_V1-silence-30s.tsv). Générateur et ventilateurs arrêtés. Pierre n’a remarqué aucune perturbation pendant la capture. Même sketch, même gain et même montage, LED verte pilotée par V1. La capture est découpée en trois blocs consécutifs de 250 fenêtres. Les amplitudes sont en points ADC. P95 et P99 sont les valeurs aux rangs 95 % et 99 % de la série triée, arrondis au rang supérieur.
+
+| Bloc | A0 médiane | Résidu médian | P95 | P99 | Max | PWM non nul | Transitions zéro ↔ positif |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 83 | 19 | 70 | 79 | 83 | 148/250 | 134 |
+| 2 | 86 | 22,5 | 66 | 77 | 84 | 157/250 | 137 |
+| 3 | 84 | 17 | 57 | 69 | 88 | 145/250 | 152 |
+| Ensemble | 84 | 19 | 64 | 77 | 88 | 450/750 | 424 |
+
+Le PWM médian calculé est de 4/255 et le maximum de 21/255. La commande passe 424 fois entre zéro et une valeur positive, y compris les transitions entre blocs. Sur 213 séquences de commande positive, 132 ne durent qu’une fenêtre (environ 40 ms). Ces changements de commande sont cohérents avec le scintillement observé par Pierre. Le port série ne mesure pas directement la luminosité.
+
+Le maximum de 70 points de la première prise de silence (125 fenêtres) est dépassé 22 fois ici. Sur les 750 nouvelles fenêtres, 36 dépassent 64 points et 7 dépassent 77 points. Ces repères décrivent les données recueillies et ne constituent pas une limite garantie.
+
+Dans les captures précédentes à 500, 800 et 1 000 Hz, les 125 fenêtres de chaque fréquence dépassent 88 points. À 340 Hz, 120 sur 125 dépassent ce niveau. Ces essais ne renseignent pas sur les sons utiles de faible amplitude. La correction de V2 reste à discuter.
