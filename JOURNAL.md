@@ -324,3 +324,5 @@ Les colonnes A0, résidu et PWM donnent la médiane et les extrêmes. Le rapport
 | [Silence](poc/Snowman_05_TestMediums_V2-select-silence.tsv) | 86 [66–102] | 30 [0–59] | 35,8 % | 0 [0–0] | 0 | 0 |
 | [100 Hz](poc/Snowman_05_TestMediums_V2-select-100Hz.tsv) | 89 [78–101] | 27 [0–55] | 30,6 % | 0 [0–0] | 0 | 0 |
 | [340 Hz](poc/Snowman_05_TestMediums_V2-select-340Hz.tsv) | 273 [156–333] | 140 [48–212] | 51,0 % | 34 [0–52] | 97 | 14 |
+| [500 Hz](poc/Snowman_05_TestMediums_V2-select-500Hz.tsv) | 381 [345–418] | 210 [137–257] | 55,3 % | 52 [34–64] | 125 | 0 |
+| [800 Hz](poc/Snowman_05_TestMediums_V2-select-800Hz.tsv) | 475 [431–498] | 257 [162–310] | 53,9 % | 64 [40–77] | 125 | 0 |
