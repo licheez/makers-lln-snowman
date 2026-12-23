@@ -117,3 +117,25 @@ Le 23 décembre 2026, Pierre a confirmé sa décision après les essais physique
 La validation porte sur l’atténuation progressive du signal par rapport à A0. La transmission médiane passe de 81,8 % à 340 Hz à 34,3 % à 1 500 Hz.
 
 **Réserve sur la fréquence de coupure.** Les valeurs nominales de 4,7 kΩ et 100 nF donnent une coupure théorique de 338,6 Hz. À 500 Hz, le rapport de 70,1 % est proche du seuil de −3 dB. Cette proximité ne suffit pas à fixer la coupure réelle à 500 Hz. V0 mesure les amplitudes crête-à-crête bruit compris, et le signal à 100 Hz reste trop proche du bruit de fond pour conclure à cette fréquence.
+
+## 23 décembre 2026 — Mission 2 — Filtre passe-haut, V0
+
+**Référence de silence en attente de confirmation par Pierre. Filtre non validé.**
+
+[Sketch](poc/Snowman_06_TestAigus_V0/Snowman_06_TestAigus_V0.ino) · [Archive Arduino](poc/Snowman_06_TestAigus_V0.zip)
+
+### Montage et acquisition
+
+Pierre a confirmé le câblage. Un condensateur de 10 nF relie la sortie du MAX4466 (A0) à A2. Une résistance de 20 kΩ relie A2 au 3,3 V pour polariser le signal. La référence du convertisseur reste celle par défaut. La coupure théorique vaut 1/(2πRC) ≈ 795,8 Hz.
+
+Compilation, téléversement et vérification sur le Nano ATmega328P via COM3. V0 alterne les lectures A0 et A2 pendant 40 ms et envoie uniquement les deux amplitudes crête-à-crête en points ADC, séparées par une tabulation, à 115200 bauds. Aucune commande de LED ni traitement supplémentaire.
+
+### Mesures
+
+Générateur coupé et ventilateurs du chauffage arrêtés. Capture de 125 fenêtres (environ 5 s). Le fichier conserve les paires dans leur ordre d’arrivée avec un en-tête ajouté. Le rapport est la médiane des quotients A2/A0 par fenêtre.
+
+| Capture | A0 médiane [min–max] | A2 médiane [min–max] | A2/A0 médian |
+|---|---:|---:|---:|
+| [Silence](poc/Snowman_06_TestAigus_V0-silence.tsv) | 79 [66–106] | 40 [25–51] | 0,506 |
+
+Au silence, l’amplitude sur A2 reste inférieure à celle sur A0 dans les 125 fenêtres. Le rapport de 0,506 décrit le bruit de fond. Il ne permet pas de déduire la transmission à une fréquence donnée.
