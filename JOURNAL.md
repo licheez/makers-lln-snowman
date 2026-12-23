@@ -225,3 +225,26 @@ Le 23 décembre 2026, Pierre a confirmé sa décision après les essais physique
 > Je valide officiellement l’étape 3.1 avec le volume réduit de deux crans et les réserves documentées.
 
 Le réglage retenu pour la suite est de deux crans sous le volume initial de la mission 2, à distance et gain constants. Les deux prises exploitables à 1 500 Hz à ce niveau laissent au moins 60 points de marge haute sur A2. Les réserves ci-dessus restent applicables, notamment la variabilité des amplitudes et les limites de détection de la saturation analogique. La validation porte sur l’étape 3.1 uniquement.
+
+## 23 décembre 2026 — Mission 3 — Étape 3.2 — Estimation des médiums, V1
+
+**En attente de validation physique par Pierre.**
+
+[Sketch](poc/Snowman_05_TestMediums_V1/Snowman_05_TestMediums_V1.ino) · [Archive Arduino](poc/Snowman_05_TestMediums_V1.zip)
+
+### Principe et limites
+
+V1 reprend la formule du POC 03 fournie par Pierre. Les mesures sur A0, A1 et A2 alternent dans une même fenêtre de 40 ms. On élève les amplitudes crête-à-crête au carré sur 32 bits. Le résidu vaut `max(0L, rawPower - lowPower - highPower)`. Sa racine carrée entière donne l’amplitude estimée. Les filtres RC se chevauchent. Leurs carrés ne forment pas une décomposition exacte de la puissance du signal. Aucun coefficient correctif, seuil de bruit ou lissage.
+
+En appliquant cette formule aux rapports médians des missions 1 et 2, on obtient une part résiduelle indicative de 21 % à 340 Hz, 31 % à 500 Hz, 35 % à 1 000 Hz et 26 % à 1 500 Hz au volume initial. Ces captures séparées permettent de formuler une hypothèse. La mesure à 100 Hz était trop bruitée et la mission 1 ne fournit pas de point à 800 Hz.
+
+Seule la LED verte sur D6 est pilotée. Sa commande PWM vaut la partie entière de 255 × amplitude estimée / 1023. Le traceur à 115200 bauds affiche uniquement l’amplitude brute et l’amplitude estimée. On calcule hors carte la médiane des rapports estimée/brute sur les fenêtres où A0 est non nul. Ce rapport aide à distinguer la réponse relative de la luminosité absolue. V1 ne transmet pas les crêtes absolues utilisées par V0 pour contrôler l’écrêtage.
+
+### Mesures
+
+Nano ATmega328P sur COM3, 125 fenêtres par prise. Volume de l’iPhone à −2 crans pour les sinus, distance et gain constants. Les fichiers contiennent les deux valeurs série avec un en-tête ajouté.
+
+| Capture | A0 médiane [min–max] | Médiums médiane [min–max] | Rapport médian | PWM médian /255 | PWM nul /125 |
+|---|---:|---:|---:|---:|---:|
+| [Silence](poc/Snowman_05_TestMediums_V1-silence.tsv) | 73 [58–140] | 13 [0–70] | 17,4 % | 3 | 54 |
+| [100 Hz](poc/Snowman_05_TestMediums_V1-100Hz.tsv) | 77 [68–126] | 0 [0–59] | 0,0 % | 0 | 73 |
