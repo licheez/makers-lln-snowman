@@ -180,3 +180,42 @@ La validation conserve trois réserves.
 1. **Fréquence de coupure.** La valeur de 795,8 Hz est théorique. La fréquence de coupure réelle reste à déterminer.
 2. **Mesure à 100 Hz.** Le signal sur A2 reste trop proche du bruit de fond pour quantifier de façon fiable la transmission du sinus.
 3. **Saturation possible à fort volume.** À 1 500 Hz, 33 fenêtres sur 125 dépassent le seuil indicatif de 696 points sur A2 au volume initial, contre aucune après une baisse de deux crans. Les amplitudes crête-à-crête seules ne permettent pas de confirmer un écrêtage.
+
+## 23 décembre 2026 — Mission 3 — Étape 3.1 — Contrôle de l’écrêtage, V0
+
+**En attente de validation physique explicite par Pierre.**
+
+[Sketch](poc/Snowman_05_TestMediums_V0/Snowman_05_TestMediums_V0.ino) · [Archive Arduino](poc/Snowman_05_TestMediums_V0.zip)
+
+### Protocole
+
+Le contrôle porte uniquement sur A0 (MAX4466) et A2 (passe-haut). La mission 2 avait signalé un risque à 1 500 Hz sans enregistrer les valeurs absolues des crêtes. On reprend ce sinus et le volume initial de la mission 2 comme repère. Après le silence, seul le volume de l’iPhone varie. Ventilateurs arrêtés, position et gain du microphone inchangés.
+
+V0 compilée et téléversée avec vérification sur le Nano ATmega328P. Les lectures alternent sur 40 ms. Chaque ligne sur COM3 à 115200 bauds donne le minimum, le maximum et la moyenne arithmétique de A0 puis de A2, en points ADC. Aucun coefficient de compensation, aucun calcul des médiums et aucune commande de LED.
+
+### Mesures
+
+Chaque fichier contient 125 fenêtres avec un en-tête ajouté. Le tableau donne les extrêmes de la capture et la moyenne des 125 moyennes de fenêtre. La marge haute vaut 1023 moins le maximum. Le minimum donne la marge basse. Les deux dernières colonnes comptent les fenêtres qui atteignent chaque limite du convertisseur.
+
+| Capture | Voie | Min | Moyenne | Max | Marge haute | À 0 | À 1023 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [Silence](poc/Snowman_05_TestMediums_V0-silence.tsv) | A0 | 456 | 513,88 | 574 | 449 | 0 | 0 |
+| [Silence](poc/Snowman_05_TestMediums_V0-silence.tsv) | A2 | 673 | 707,75 | 737 | 286 | 0 | 0 |
+| [1 500 Hz · −2 crans](poc/Snowman_05_TestMediums_V0-1500Hz-minus2.tsv) | A0 | 196 | 514,16 | 829 | 194 | 0 | 0 |
+| [1 500 Hz · −2 crans](poc/Snowman_05_TestMediums_V0-1500Hz-minus2.tsv) | A2 | 451 | 707,46 | 963 | 60 | 0 | 0 |
+| [1 500 Hz · −1 cran](poc/Snowman_05_TestMediums_V0-1500Hz-minus1.tsv) | A0 | 81 | 514,27 | 927 | 96 | 0 | 0 |
+| [1 500 Hz · −1 cran](poc/Snowman_05_TestMediums_V0-1500Hz-minus1.tsv) | A2 | 375 | 707,37 | 1023 | 0 | 0 | 4 |
+| [1 500 Hz · −2 crans · reprise non concluante](poc/Snowman_05_TestMediums_V0-1500Hz-minus2-repeat.tsv) | A0 | 456 | 513,92 | 572 | 451 | 0 | 0 |
+| [1 500 Hz · −2 crans · reprise non concluante](poc/Snowman_05_TestMediums_V0-1500Hz-minus2-repeat.tsv) | A2 | 669 | 707,71 | 736 | 287 | 0 | 0 |
+| [1 500 Hz · −2 crans · seconde reprise](poc/Snowman_05_TestMediums_V0-1500Hz-minus2-repeat2.tsv) | A0 | 263 | 514,12 | 764 | 259 | 0 | 0 |
+| [1 500 Hz · −2 crans · seconde reprise](poc/Snowman_05_TestMediums_V0-1500Hz-minus2-repeat2.tsv) | A2 | 510 | 707,46 | 910 | 113 | 0 | 0 |
+
+### Observations et réserves
+
+- Au silence, A0 est centré à 513,88 points et A2 à 707,75. La marge au-dessus de la moyenne de A2 est donc de 315,25 points. On utilise les limites absolues de chaque voie sans corriger la polarisation.
+- À −2 crans, A2 atteint 963 points lors de la première prise et 910 lors de la seconde reprise avec sinus audible. Les marges hautes sont respectivement de 60 et 113 points. Aucune des deux voies ne touche une limite. Les amplitudes crête-à-crête médianes de A0 diffèrent (569 et 446 points) malgré le même volume annoncé. La cause reste indéterminée.
+- À −1 cran, A2 atteint 1023 dans quatre fenêtres consécutives (75 à 78 sur 125). Le convertisseur arrive en butée haute. On ne peut pas garantir l’absence d’écrêtage à ce niveau. La montée en volume a été interrompue avant le volume initial.
+- La première reprise à −2 crans ressemble au silence sur A0 et A2 (amplitudes crête-à-crête médianes de 86 et 35 points, contre 84 et 33 au silence). On conserve cette capture sans la retenir comme essai du sinus.
+- A0 reste entre 81 et 927 sur l’ensemble des captures. Les deux crêtes s’écartent davantage de la moyenne quand on passe de −2 à −1 cran. Aucune saturation du convertisseur observée sur A0. Les extrêmes et moyennes ne permettent pas d’exclure une saturation analogique du microphone ou du préamplificateur avant les limites du convertisseur, ni un pic entre deux lectures.
+
+**Proposition pour validation par Pierre.** Retenir le réglage de −2 crans pour ce banc à 1 500 Hz et surveiller la marge sur A2. Seule l’étape 3.1 a été réalisée.
