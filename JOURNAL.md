@@ -20,7 +20,9 @@
 | Capture | A0 médiane [min–max] | A1 médiane [min–max] | A1/A0 médian |
 |---|---:|---:|---:|
 | [Silence 1](poc/Snowman_05_TestBasses_V0-silence.tsv) | 90 [65–680] | 93 [62–723] | 1,000 |
+| [Silence 2](poc/Snowman_05_TestBasses_V0-silence-2.tsv) | 89 [70–125] | 91 [72–121] | 0,991 |
 
 ### Observations
 
 - Silence 1. Deux séries de pointes simultanées sur les deux voies, notamment en fin de capture. Leur origine est indéterminée.
+- Silence 2. Les médianes sont proches de la première capture. Les grandes pointes ne se reproduisent pas. A0 reste entre 70 et 125 et A1 entre 72 et 121.
