@@ -46,3 +46,10 @@ Pierre a constaté que le condensateur de la première campagne n’était pas r
 Pierre a confirmé avoir relié le condensateur à la masse commune. Seul ce branchement change. Même programme V0, même fenêtre de 40 ms et même protocole. La campagne reprend avec une nouvelle référence de silence.
 
 **Filtre en attente de validation physique par Pierre.**
+
+Pierre a confirmé l’arrêt des ventilateurs du chauffage avant cette nouvelle référence sur COM3. La comparaison entre campagnes ne permet donc pas d’isoler l’effet du câblage de celui de l’environnement sonore. Au silence, la médiane de A0 reste proche de la référence précédente (91 contre 89), tandis que celle de A1 passe de 91 à 73. A1 est inférieure à A0 dans les 125 fenêtres. Ce constat concerne le bruit de fond.
+
+
+| Capture | A0 médiane [min–max] | A1 médiane [min–max] | A1/A0 médian |
+|---|---:|---:|---:|
+| [Silence](poc/Snowman_05_TestBasses_V0-c2-silence.tsv) | 91 [75–114] | 73 [64–92] | 0,819 |
