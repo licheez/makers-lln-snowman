@@ -120,7 +120,7 @@ La validation porte sur l’atténuation progressive du signal par rapport à A0
 
 ## 23 décembre 2026 — Mission 2 — Filtre passe-haut, V0
 
-**Référence de silence en attente de confirmation par Pierre. Filtre non validé.**
+**Référence de silence acceptée par Pierre. Filtre non validé.**
 
 [Sketch](poc/Snowman_06_TestAigus_V0/Snowman_06_TestAigus_V0.ino) · [Archive Arduino](poc/Snowman_06_TestAigus_V0.zip)
 
@@ -132,10 +132,15 @@ Compilation, téléversement et vérification sur le Nano ATmega328P via COM3. V
 
 ### Mesures
 
-Générateur coupé et ventilateurs du chauffage arrêtés. Capture de 125 fenêtres (environ 5 s). Le fichier conserve les paires dans leur ordre d’arrivée avec un en-tête ajouté. Le rapport est la médiane des quotients A2/A0 par fenêtre.
+Silence mesuré avec le générateur coupé et les ventilateurs du chauffage arrêtés. Chaque capture comprend 125 fenêtres (environ 5 s). Chaque fichier conserve les paires dans leur ordre d’arrivée avec un en-tête ajouté. Le rapport est la médiane des quotients A2/A0 par fenêtre.
 
 | Capture | A0 médiane [min–max] | A2 médiane [min–max] | A2/A0 médian |
 |---|---:|---:|---:|
 | [Silence](poc/Snowman_06_TestAigus_V0-silence.tsv) | 79 [66–106] | 40 [25–51] | 0,506 |
+| [100 Hz](poc/Snowman_06_TestAigus_V0-100Hz.tsv) | 101 [88–136] | 35 [23–99] | 0,351 |
 
 Au silence, l’amplitude sur A2 reste inférieure à celle sur A0 dans les 125 fenêtres. Le rapport de 0,506 décrit le bruit de fond. Il ne permet pas de déduire la transmission à une fréquence donnée.
+
+À 100 Hz, Pierre a confirmé la stabilité du sinus avant la capture sur COM3. La médiane de A0 passe de 79 à 101 points. Sur 125 fenêtres, 45 dépassent le maximum du silence sur A0 (106 points). Sur A2, seules 3 fenêtres dépassent le maximum du silence (51 points), avec des valeurs de 99, 88 et 81 points. Toutes les fenêtres sont conservées.
+
+Le rapport médian A2/A0 de 35,1 % inclut le bruit. La médiane de A2 (35 points) reste dans la plage du silence. Cette capture ne permet donc pas de vérifier la transmission théorique de 12,5 % à 100 Hz.
