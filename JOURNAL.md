@@ -49,10 +49,13 @@ Pierre a confirmé avoir relié le condensateur à la masse commune. Seul ce bra
 
 Pierre a confirmé l’arrêt des ventilateurs du chauffage avant cette nouvelle référence sur COM3. La comparaison entre campagnes ne permet donc pas d’isoler l’effet du câblage de celui de l’environnement sonore. Au silence, la médiane de A0 reste proche de la référence précédente (91 contre 89), tandis que celle de A1 passe de 91 à 73. A1 est inférieure à A0 dans les 125 fenêtres. Ce constat concerne le bruit de fond. Pierre a accepté cette référence de silence pour la deuxième campagne.
 
-À 100 Hz, seules 9 fenêtres sur 125 dépassent le maximum du silence sur A0. Le rapport mesuré reste difficile à interpréter car le bruit de fond contribue à l’amplitude crête-à-crête.
+Pierre a signalé une notification de l’iPhone pendant la première prise à 100 Hz. Cette prise est conservée à titre documentaire. À 100 Hz, 9 fenêtres sur 125 dépassent le maximum du silence sur A0 pendant la première prise et 22 pendant la reprise. Le rapport mesuré reste difficile à interpréter car le bruit de fond contribue à l’amplitude crête-à-crête.
 
 
 | Capture | A0 médiane [min–max] | A1 médiane [min–max] | A1/A0 médian |
 |---|---:|---:|---:|
 | [Silence](poc/Snowman_05_TestBasses_V0-c2-silence.tsv) | 91 [75–114] | 73 [64–92] | 0,819 |
-| [100 Hz](poc/Snowman_05_TestBasses_V0-c2-100Hz.tsv) | 98 [86–127] | 84 [73–95] | 0,850 |
+| [100 Hz · prise 1](poc/Snowman_05_TestBasses_V0-c2-100Hz.tsv) | 98 [86–127] | 84 [73–95] | 0,850 |
+| [500 Hz · prise 1](poc/Snowman_05_TestBasses_V0-c2-500Hz.tsv) | 95 [73–116] | 76 [63–92] | 0,794 |
+| [100 Hz · reprise](poc/Snowman_05_TestBasses_V0-c2-100Hz-2.tsv) | 95 [82–136] | 81 [72–108] | 0,849 |
+| [500 Hz · reprise](poc/Snowman_05_TestBasses_V0-c2-500Hz-2.tsv) | 219 [204–291] | 154 [146–196] | 0,701 |
