@@ -312,3 +312,15 @@ Le 23 décembre 2026, Pierre a confirmé sa décision après les essais physique
 Avec le seuil de 88 points ADC, la LED verte est restée éteinte pendant les 30 secondes de silence. À 500 Hz et à −2 crans, elle est restée allumée sans scintillement visible.
 
 La validation porte uniquement sur la correction du scintillement au silence dans les conditions testées. La réponse aux sons faibles proches du seuil et le comportement en environnement plus bruyant restent à vérifier. La validation globale de l’étape 3.2 reste en attente.
+
+### Campagne de sélectivité avec V2 — 23 décembre 2026
+
+Nouvelle série au silence puis à six fréquences, avec V2 inchangée sur le Nano. Générateur de l’iPhone à −2 crans, position et gain constants, ventilateurs arrêtés. Après stabilisation, lecture de 125 fenêtres de 40 ms par condition sur COM3. Chaque fichier conserve les deux valeurs série dans l’ordre avec un en-tête ajouté.
+
+Les colonnes A0, résidu et PWM donnent la médiane et les extrêmes. Le rapport est la médiane des quotients résidu/A0 par fenêtre avant application du seuil. Au silence, ce rapport caractérise seulement le bruit. La commande de D6 est recalculée avec la règle de V2. Une fenêtre est active si le résidu dépasse 88. Les transitions comptent les passages entre PWM nul et positif dans chaque capture. La luminosité perçue est à distinguer de cette commande calculée.
+
+| Capture | A0 | Résidu | Rapport | PWM /255 | Actives /125 | Transitions |
+|---|---:|---:|---:|---:|---:|---:|
+| [Silence](poc/Snowman_05_TestMediums_V2-select-silence.tsv) | 86 [66–102] | 30 [0–59] | 35,8 % | 0 [0–0] | 0 | 0 |
+| [100 Hz](poc/Snowman_05_TestMediums_V2-select-100Hz.tsv) | 89 [78–101] | 27 [0–55] | 30,6 % | 0 [0–0] | 0 | 0 |
+| [340 Hz](poc/Snowman_05_TestMediums_V2-select-340Hz.tsv) | 273 [156–333] | 140 [48–212] | 51,0 % | 34 [0–52] | 97 | 14 |
