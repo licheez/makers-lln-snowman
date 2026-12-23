@@ -344,3 +344,26 @@ La commande médiane culmine à 1 000 Hz (67/255), près du niveau atteint à 80
 À 340 Hz, les 28 fenêtres de commande nulle ont toutes un résidu compris entre 48 et 88. La règle de V1 aurait donné une commande positive sur chacune. À 1 500 Hz, 9 des 12 fenêtres de commande nulle ont déjà un résidu de zéro avant le seuil. Seules 3 sont coupées par le seuil de 88. Abaisser ce seuil seul ne supprimerait donc pas toutes les extinctions.
 
 La correction du scintillement au silence reste validée. La sélectivité de l’étape 3.2 reste à discuter avec Pierre. V2 est inchangée et aucune V3 n’a été créée.
+
+## 23 décembre 2026 — Contrôle des breadboards du stage de Noël
+
+[Sketch autonome V0](sketches/Snowman_TestBreadboard_V0/Snowman_TestBreadboard_V0.ino) · [ZIP Arduino](sketches/Snowman_TestBreadboard_V0.zip)
+
+**En attente de validation physique par Pierre sur Olaf.** Compilation Nano ATmega328P et essais simulés des commandes réussis. Aucun résultat matériel enregistré pour les huit montages.
+
+Décompresser le ZIP, ouvrir le fichier .ino, sélectionner Arduino Nano ATmega328P et le port de la carte, puis téléverser. Ouvrir le moniteur série à **115200 bauds**. Envoyer un chiffre à la fois, avec ou sans fin de ligne. Une nouvelle commande remplace le test en cours. Envoyer **0** pour tout arrêter et retrouver le menu.
+
+| Chiffre | Contrôle |
+|---|---|
+| 1 | Rouge D5, vert D6 puis bleu D9, 0,5 s chacun. Retour automatique au menu. |
+| 2 | Trois notes ascendantes sur D10, puis retour au menu. |
+| 3 | Placer un objet à distance connue. Lire les cm ou le diagnostic d’écho (D2 trigger, D4 echo). |
+| 4 | Comparer A0 au silence puis avec le son du téléphone. |
+| 5 | Comparer A0, A1 et A1/A0 à 340, 500 et 1 500 Hz. Le rapport devrait diminuer. |
+| 6 | Même essai sur A0, A2 et A2/A0. Le rapport devrait augmenter. |
+| 7 | D3 facultative, entrée avec rappel interne. HIGH attendu sans pontage, LOW vers GND. Le test du buzzer reste indépendant. |
+| 0 | Arrêt, LED et buzzer éteints, retour au menu. |
+
+Les tests 3 à 7 se répètent au maximum deux fois par seconde. Les mesures analogiques utilisent les amplitudes crête-à-crête en points ADC sur 40 ms, sorties éteintes. Un rapport vaut N/D quand A0 est nul. Si A0 reste proche du silence, vérifier le son avant d’interpréter un rapport.
+
+Relever d’abord les résultats sur Olaf. Pour chaque breadboard, conserver la position du téléphone et le volume de référence (−2 crans). Attendre la stabilisation à chaque fréquence et comparer plusieurs lectures avec Olaf. Aucun verdict automatique. Envoyer 0 et couper l’alimentation avant de changer de montage.
