@@ -2,7 +2,7 @@
 
 ## 23 décembre 2026 — Filtre passe-bas, V0
 
-**En attente de validation physique explicite par Pierre.**
+**Mission 1 validée par Pierre le 23 décembre 2026.** La fréquence de coupure réelle reste à déterminer.
 
 [Sketch](poc/Snowman_05_TestBasses_V0/Snowman_05_TestBasses_V0.ino) · [Archive Arduino](poc/Snowman_05_TestBasses_V0.zip)
 
@@ -45,8 +45,6 @@ Pierre a constaté que le condensateur de la première campagne n’était pas r
 
 Pierre a confirmé avoir relié le condensateur à la masse commune. Seul ce branchement change sur le circuit. Même programme V0, même fenêtre de 40 ms et même protocole. La campagne reprend avec une nouvelle référence de silence.
 
-**Filtre en attente de validation physique par Pierre.**
-
 Pierre a confirmé l’arrêt des ventilateurs du chauffage avant cette nouvelle référence sur COM3. La comparaison entre campagnes ne permet donc pas d’isoler l’effet du câblage de celui de l’environnement sonore. Au silence, la médiane de A0 reste proche de la référence précédente (91 contre 89), tandis que celle de A1 passe de 91 à 73. A1 est inférieure à A0 dans les 125 fenêtres. Ce constat concerne le bruit de fond. Pierre a accepté cette référence de silence pour la deuxième campagne.
 
 Pierre a signalé une notification de l’iPhone pendant la première prise à 100 Hz. Cette prise est conservée à titre documentaire. À 100 Hz, 9 fenêtres sur 125 dépassent le maximum du silence sur A0 pendant la première prise et 22 pendant la reprise. Le rapport mesuré reste difficile à interpréter car le bruit de fond contribue à l’amplitude crête-à-crête.
@@ -66,7 +64,7 @@ Pierre a signalé une notification de l’iPhone pendant la première prise à 1
 - À 100 Hz, on retient la reprise après la notification. Les médianes de A0 au silence et à 100 Hz sont proches (91 et 95). Le rapport de 0,849 ne permet pas de quantifier précisément la transmission du sinus.
 - À 500 Hz, la première prise reste proche du silence. On retient la reprise avec sinus audible et stable. Le minimum de A0 (204) dépasse alors le maximum au silence (114). Le rapport médian de 0,701 correspond à une baisse de 29,9 % de l’amplitude crête-à-crête par rapport à A0.
 - À 1 500 Hz, le minimum de A0 est de 344. Le rapport médian de 0,343 correspond à une baisse de 65,7 %. Les amplitudes médianes sur A1 sont voisines à 500 et 1 500 Hz (154 et 157), alors que celles sur A0 passent de 219 à 456.
-- Les rapports observés à 1 500 Hz (0,295 à 0,407) sont tous inférieurs à ceux de la reprise à 500 Hz (0,642 à 0,784). Cette atténuation plus forte à 1 500 Hz est cohérente avec un filtre passe-bas. Le point à 100 Hz reste incertain. V0 reste inchangée et seule la référence de silence a été acceptée.
+- Les rapports observés à 1 500 Hz (0,295 à 0,407) sont tous inférieurs à ceux de la reprise à 500 Hz (0,642 à 0,784). Cette atténuation plus forte à 1 500 Hz est cohérente avec un filtre passe-bas. Le point à 100 Hz reste incertain. À ce stade, Pierre avait uniquement accepté la référence de silence.
 
 #### Comparaison avec le filtre RC idéal
 
@@ -84,7 +82,7 @@ Pour un sinus pur en régime établi, le rapport d’amplitude théorique vaut 1
 
 À 500 et 1 500 Hz, le rapport observé dépasse la prévision idéale. V0 mesure les extrêmes du signal complet, bruit compris. À 100 Hz, A0 reste trop proche du silence pour isoler la contribution du sinus. Ces mesures montrent une atténuation croissante entre 500 et 1 500 Hz, mais ne permettent pas de déterminer la coupure réelle ni d’attribuer les écarts à un composant.
 
-Prochain essai proposé avec V0 inchangée et le même banc, en faisant varier uniquement la fréquence à 340 Hz. Vérifier que A0 se distingue nettement du silence avant d’interpréter le rapport attendu de 70,6 %. La validation physique du filtre reste en attente de l’accord de Pierre.
+Prochain essai proposé avec V0 inchangée et le même banc, en faisant varier uniquement la fréquence à 340 Hz. Vérifier que A0 se distingue nettement du silence avant d’interpréter le rapport attendu de 70,6 %.
 
 #### Mesure à 340 Hz près de la coupure nominale
 
@@ -96,7 +94,7 @@ V0 inchangée, 125 fenêtres de 40 ms sur COM3 après confirmation de la stabili
 
 Le minimum sur A0 (152) dépasse le maximum de la référence de silence (114). Le rapport médian vaut 81,8 % (−1,74 dB), contre 70,6 % en théorie. L’écart de +11,3 points est calculé avant arrondi. Même le rapport minimal (74,7 %) dépasse la prévision idéale.
 
-La transmission observée décroît de 81,8 % à 340 Hz à 70,1 % à 500 Hz puis 34,3 % à 1 500 Hz. La mesure à 500 Hz est la plus proche du seuil de −3 dB. V0 inclut le bruit dans les amplitudes crête-à-crête. Ces résultats ne suffisent donc pas à établir la fréquence de coupure réelle. La validation du filtre reste en attente de l’accord de Pierre.
+La transmission observée décroît de 81,8 % à 340 Hz à 70,1 % à 500 Hz puis 34,3 % à 1 500 Hz. La mesure à 500 Hz est la plus proche du seuil de −3 dB. V0 inclut le bruit dans les amplitudes crête-à-crête. Ces résultats ne suffisent donc pas à établir la fréquence de coupure réelle.
 
 #### Mesure à 1 000 Hz
 
@@ -108,4 +106,14 @@ Pierre a confirmé la stabilité du sinus. V0 inchangée, 125 fenêtres de 40 ms
 
 Le minimum sur A0 (386) dépasse nettement le maximum au silence (114). Le rapport médian A1/A0 est de 44,8 % (−6,98 dB), soit une réduction d’amplitude de 55,2 %. Le modèle RC idéal prévoit 32,1 % de transmission. L’écart atteint +12,7 points de pourcentage.
 
-Les 125 rapports à 1 000 Hz (40,7 à 49,9 %) se situent tous sous le minimum de la reprise à 500 Hz (64,2 %). Sur ces 125 rapports, 124 dépassent le maximum à 1 500 Hz (40,70 %). Seul le minimum à 1 000 Hz (40,67 %) se trouve dans la plage mesurée à 1 500 Hz. La transmission médiane décroît de 81,8 % à 340 Hz à 70,1 % à 500 Hz, 44,8 % à 1 000 Hz et 34,3 % à 1 500 Hz. Le point à 100 Hz reste incertain et la coupure réelle reste à déterminer. La validation physique du filtre attend l’accord de Pierre.
+Les 125 rapports à 1 000 Hz (40,7 à 49,9 %) se situent tous sous le minimum de la reprise à 500 Hz (64,2 %). Sur ces 125 rapports, 124 dépassent le maximum à 1 500 Hz (40,70 %). Seul le minimum à 1 000 Hz (40,67 %) se trouve dans la plage mesurée à 1 500 Hz. La transmission médiane décroît de 81,8 % à 340 Hz à 70,1 % à 500 Hz, 44,8 % à 1 000 Hz et 34,3 % à 1 500 Hz. Le point à 100 Hz reste incertain et la coupure réelle reste à déterminer.
+
+### Validation officielle de la mission 1
+
+Le 23 décembre 2026, Pierre a confirmé sa décision après les essais physiques avec V0 et le condensateur relié à la masse.
+
+> Je valide officiellement le fonctionnement du filtre passe-bas pour la mission 1.
+
+La validation porte sur l’atténuation progressive du signal par rapport à A0. La transmission médiane passe de 81,8 % à 340 Hz à 34,3 % à 1 500 Hz.
+
+**Réserve sur la fréquence de coupure.** Les valeurs nominales de 4,7 kΩ et 100 nF donnent une coupure théorique de 338,6 Hz. À 500 Hz, le rapport de 70,1 % est proche du seuil de −3 dB. Cette proximité ne suffit pas à fixer la coupure réelle à 500 Hz. V0 mesure les amplitudes crête-à-crête bruit compris, et le signal à 100 Hz reste trop proche du bruit de fond pour conclure à cette fréquence.
