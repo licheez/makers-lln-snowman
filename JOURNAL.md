@@ -142,6 +142,7 @@ Silence mesuré avec le générateur coupé et les ventilateurs du chauffage arr
 | [500 Hz](poc/Snowman_06_TestAigus_V0-500Hz.tsv) | 260 [243–327] | 116 [107–148] | 0,451 |
 | [800 Hz](poc/Snowman_06_TestAigus_V0-800Hz.tsv) | 327 [307–432] | 186 [178–238] | 0,571 |
 | [1 000 Hz](poc/Snowman_06_TestAigus_V0-1000Hz.tsv) | 481 [454–586] | 325 [311–400] | 0,674 |
+| [1 500 Hz](poc/Snowman_06_TestAigus_V0-1500Hz.tsv) | 860 [698–982] | 679 [594–718] | 0,786 |
 
 Au silence, l’amplitude sur A2 reste inférieure à celle sur A0 dans les 125 fenêtres. Le rapport de 0,506 décrit le bruit de fond. Il ne permet pas de déduire la transmission à une fréquence donnée.
 
@@ -156,3 +157,7 @@ Le rapport médian A2/A0 de 35,1 % inclut le bruit. La médiane de A2 (35 points
 À 800 Hz, près de la coupure nominale de 795,8 Hz, le rapport médian A2/A0 atteint 57,1 % (−4,87 dB), soit 12,0 points de plus qu’à 500 Hz. Le modèle RC idéal prévoit 70,9 %, soit un écart de 13,8 points. Les 125 rapports observés vont de 52,2 % à 70,0 %. Cette capture confirme la hausse de transmission entre 500 et 800 Hz, mais ne permet pas de fixer la fréquence de coupure réelle.
 
 À 1 000 Hz, le rapport médian A2/A0 atteint 67,4 % (−3,43 dB), soit une hausse de 10,3 points par rapport à 800 Hz. L’écart avec les 78,2 % prévus par le modèle RC idéal est de 10,9 points avant arrondi. Le rapport médian reste inférieur au seuil théorique de 70,7 %. Cette mesure ne suffit pas à déterminer la fréquence de coupure réelle.
+
+À 1 500 Hz, le rapport médian A2/A0 atteint 78,6 % (−2,09 dB), contre 88,3 % pour le modèle RC idéal. Les médianes observées augmentent à chaque étape de 340 à 1 500 Hz. Cette évolution est cohérente avec un filtre passe-haut. La mesure à 100 Hz reste limitée par le bruit de fond.
+
+**Écrêtage possible sur A2.** Pour un sinus centré à 3,3 V et une référence ADC de 5 V, la marge positive de 1,7 V limite l’amplitude symétrique à 3,4 V crête-à-crête, soit environ 696 points. Sur A2, 33 fenêtres sur 125 dépassent 696 points. Ces tensions sont nominales et V0 transmet uniquement les différences entre les extrêmes. On ne peut donc pas confirmer un écrêtage. Pour vérifier l’influence du niveau sonore, on propose de reprendre 1 500 Hz en réduisant uniquement le volume du smartphone. La fréquence de coupure réelle reste indéterminée.
