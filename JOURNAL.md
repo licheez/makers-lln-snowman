@@ -141,6 +141,7 @@ Silence mesuré avec le générateur coupé et les ventilateurs du chauffage arr
 | [340 Hz](poc/Snowman_06_TestAigus_V0-340Hz.tsv) | 202 [189–249] | 71 [62–111] | 0,347 |
 | [500 Hz](poc/Snowman_06_TestAigus_V0-500Hz.tsv) | 260 [243–327] | 116 [107–148] | 0,451 |
 | [800 Hz](poc/Snowman_06_TestAigus_V0-800Hz.tsv) | 327 [307–432] | 186 [178–238] | 0,571 |
+| [1 000 Hz](poc/Snowman_06_TestAigus_V0-1000Hz.tsv) | 481 [454–586] | 325 [311–400] | 0,674 |
 
 Au silence, l’amplitude sur A2 reste inférieure à celle sur A0 dans les 125 fenêtres. Le rapport de 0,506 décrit le bruit de fond. Il ne permet pas de déduire la transmission à une fréquence donnée.
 
@@ -153,3 +154,5 @@ Le rapport médian A2/A0 de 35,1 % inclut le bruit. La médiane de A2 (35 points
 À 500 Hz, les 125 fenêtres dépassent les maxima du silence sur les deux voies. Le rapport médian A2/A0 passe de 34,7 % à 340 Hz à 45,1 % à 500 Hz. Cette hausse de 10,4 points est cohérente avec un filtre passe-haut. La transmission observée reste inférieure de 8,1 points aux 53,2 % prévus par le modèle RC idéal.
 
 À 800 Hz, près de la coupure nominale de 795,8 Hz, le rapport médian A2/A0 atteint 57,1 % (−4,87 dB), soit 12,0 points de plus qu’à 500 Hz. Le modèle RC idéal prévoit 70,9 %, soit un écart de 13,8 points. Les 125 rapports observés vont de 52,2 % à 70,0 %. Cette capture confirme la hausse de transmission entre 500 et 800 Hz, mais ne permet pas de fixer la fréquence de coupure réelle.
+
+À 1 000 Hz, le rapport médian A2/A0 atteint 67,4 % (−3,43 dB), soit une hausse de 10,3 points par rapport à 800 Hz. L’écart avec les 78,2 % prévus par le modèle RC idéal est de 10,9 points avant arrondi. Le rapport médian reste inférieur au seuil théorique de 70,7 %. Cette mesure ne suffit pas à déterminer la fréquence de coupure réelle.
